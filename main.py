@@ -70,8 +70,10 @@ def encode(data):
 
 
 if __name__ == "__main__":
-    name = os.listdir("/input")[0]
-    with open("/input/" + name, "rb") as f:
+    _in = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    _out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    name = os.listdir(_in)[0]
+    with open(os.path.join(_in, name), "rb") as f:
         data = f.read().rstrip(b"\r\n")
-    with open("/output/" + name[:-2] + "out", "wb") as f:
+    with open(os.path.join(_out, name[:-2] + "out"), "wb") as f:
         f.write(encode(data))
